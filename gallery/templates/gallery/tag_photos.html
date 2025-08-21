@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="flex items-center mb-8">
+        <a href="{% url 'gallery:home' %}" 
+           class="mr-4 text-gray-500 hover:text-gray-700 transition">
+            ← Back to all photos
+        </a>
+        <h1 class="text-2xl font-bold">Photos tagged with "{{ tag.name }}"</h1>
+    </div>
+    <div class="lg:flex gap-8">
+        <div class="lg:w-3/4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {% for photo in photos %}
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                        <a href="{% url 'gallery:photo_detail' photo.id %}">
+                            <img src="{{ photo.image.url }}" 
+                                 alt="{{ photo.title }}" 
+                                 class="w-full h-48 object-cover">
+                        </a>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-1">{{ photo.title }}</h3>
+                            <div class="flex flex-wrap gap-1 mb-2">
+                                {% for tag in photo.tags.all %}
+                                    <a href="{% url 'gallery:photos_by_tag' tag.name %}"
+                                       class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-2 py-1 rounded-full text-xs">
+                                        {{ tag.name }}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                            <p class="text-sm text-gray-500">
+                                By {{ photo.uploaded_by.username }}
+                            </p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-span-3 text-center py-8">
+                        <p class="text-gray-500">No photos found with this tag.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="lg:w-1/4 mt-8 lg:mt-0">
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h2 class="text-lg font-semibold mb-4">Popular Tags</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for tag in popular_tags %}
+                        <a href="{% url 'gallery:photos_by_tag' tag.name %}" 
+                           class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">
+                            {{ tag.name }} ({{ tag.num_photos }})
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <img src="{{ photo.image.url }}" 
+             alt="{{ photo.title }}" 
+             class="w-full h-auto max-h-[70vh] object-contain">
+        
+        <div class="p-6">
+            <h1 class="text-2xl font-bold mb-2">{{ photo.title }}</h1>
+            <p class="text-gray-600 mb-4">By {{ photo.uploaded_by.username }}</p>
+            
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold mb-2">Description</h2>
+                <p class="text-gray-700">{{ photo.description }}</p>
+            </div>
+            
+            <div>
+                <h2 class="text-lg font-semibold mb-2">Tags</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for tag in photo.tags.all %}
+                        <a href="{% url 'gallery:photos_by_tag' tag.name %}"
+                           class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">
+                            {{ tag.name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-6">
+        <a href="{% url 'gallery:home' %}" 
+           class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded transition">
+            ← Back to Gallery
+        </a>
+    </div>
+</div>
+{% endblock %}
